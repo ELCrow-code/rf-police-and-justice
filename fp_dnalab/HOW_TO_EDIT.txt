@@ -1,0 +1,50 @@
+fp_dnalab — police DNA laboratory at Mission Row PD
+===================================================
+
+What it does
+------------
+On-duty police (and other leo jobs: bcso, sasp, sheriff) can bring a
+filled evidence bag to a computer in the Mission Row PD evidence room,
+third-eye it (Left Alt), and run a short analysis. The lab then shows
+the matching character name and citizen ID, and writes that result on
+the bag. The bag is not used up.
+
+It works with the evidence qbx_police already creates:
+  - Blood bags (collected from blood on the ground with a flashlight
+    and G, while on duty, with an empty evidence bag)
+  - DNA swabs from /takedna [id] (also needs an empty evidence bag)
+  - Fingerprint bags (collected the same way as blood)
+
+Bullet casings have no DNA and cannot be identified here.
+
+Moving the computer
+-------------------
+1. Open config.lua.
+2. Change Config.Labs[1].coords (and size / rotation if you want a
+   bigger or turned target box).
+3. Save. An admin should run in the server console:
+     refresh
+     ensure fp_dnalab
+   A full server restart also works.
+
+Finding the default spot
+------------------------
+Mission Row PD, main floor, in the evidence / back office behind the
+front desk, between the evidence locker and the armory. A small blue
+floor marker is visible to on-duty police. Set Config.Marker = false
+if you do not want it.
+
+Timing
+------
+Config.AnalyzeTime is in milliseconds (8000 = 8 seconds).
+
+Who can use it
+--------------
+Config.Jobs and Config.RequireOnDuty. Civilians never see the option.
+
+Files
+-----
+  config.lua        the settings you edit
+  client/main.lua   the computer target and analysis animation
+  server/main.lua   job checks, DNA matching, bag labels
+  fxmanifest.lua    resource manifest

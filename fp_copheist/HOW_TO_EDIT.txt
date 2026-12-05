@@ -1,0 +1,13 @@
+fp_copheist
+===========
+On-duty police who die at an active Fleeca, Paleto, Pacific, or
+Vangelico jewelry heist cannot return to that scene for 3 minutes
+after they are revived or respawn. They see a countdown and are
+eased back if they get too close (about 100 m). The lockout ends
+early if the heist ends. There is no extra money penalty.
+
+Edit config.lua to change the timer or the radius. After you save,
+restart the server (or ensure fp_copheist).
+
+The lockout is stored by citizen ID until it expires, so relogging
+does not bypass it. It is cleared on a full server restart.

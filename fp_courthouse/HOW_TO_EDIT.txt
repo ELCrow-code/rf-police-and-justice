@@ -1,0 +1,26 @@
+fp_courthouse — Courthouse doors and blip
+========================================
+
+This resource teleports players between the front of the vanilla
+Los Santos Courthouse (Occupation Ave, near Pillbox) and the Dons
+Court Room 1.0 interior. It also draws the "Courthouse" map blip
+and the yellow ground circles at both doors.
+
+Players hold Left Alt and choose Enter Courthouse / Leave Courthouse.
+The screen fades the same way the Diamond Casino doors do.
+
+If a door, the lawyer, or the judge feels off, stand where it should
+be, type /aicoords, and put the numbers into config.lua (this
+resource) or resources/[jobs]/fp_jobs/config.lua.
+
+  Outside door   Config.Outside   (also the blip and /gps courthouse)
+  Inside door    Config.Inside    (author's MAIN DOOR spawn)
+
+Do not use a ground-Z snap on the inside coordinate. The street is
+about 70 m above this interior.
+
+After you edit, an admin should run in the Live Console (one at a time):
+  refresh
+  ensure fp_courthouse
+The streamed MLO itself (dons_courtroom) needs a full server restart
+and a reconnect before clients will load it for the first time.
